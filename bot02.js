@@ -67,7 +67,7 @@ async function enviarParaChatGPT(mensagem) {
         messages: mensagens,
     }, {
         headers: {
-            'Authorization': `Bearer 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`,
+            'Authorization': `Bearer a0vUvfbsWFDOTVHM1EjpOv29jgpwKTObwCEqvEKDi7M4BT3BlbkFJrw01iiMlf3fSydV07iycG3b0zX608qLkv_qCi4l5YFsWKNOkHGbYBCDcc6I1GEEUbRC-tVrcAA`,
             'Content-Type': 'application/json'
         },
     });
