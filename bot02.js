@@ -51,6 +51,10 @@ function registrarAtendimento(dados) {
 }
 
 async function enviarParaChatGPT(mensagem) {
+    if (!process.env.OPENAI_KEY) {
+        throw new Error('Variável de ambiente OPENAI_KEY não definida (veja .env.example).');
+    }
+
     const mensagens = [
         {
             role: 'system',
@@ -67,7 +71,7 @@ async function enviarParaChatGPT(mensagem) {
         messages: mensagens,
     }, {
         headers: {
-            'Authorization': `Bearer a0vUvfbsWFDOTVHM1EjpOv29jgpwKTObwCEqvEKDi7M4BT3BlbkFJrw01iiMlf3fSydV07iycG3b0zX608qLkv_qCi4l5YFsWKNOkHGbYBCDcc6I1GEEUbRC-tVrcAA`,
+            'Authorization': `Bearer ${process.env.OPENAI_KEY}`,
             'Content-Type': 'application/json'
         },
     });
